@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+.vercel
+preview.stdout.log
+preview.stderr.log
+preview_video.gif
+preview_video.mp4
+*.tsbuildinfo
+.env*

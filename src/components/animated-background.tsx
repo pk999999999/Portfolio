@@ -9,7 +9,7 @@ import { sleep } from "@/lib/utils";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { usePreloader } from "./preloader";
 import { useTheme } from "next-themes";
-import { useRouter } from "next/navigation";
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -154,7 +154,7 @@ const AnimatedBackground = () => {
     if (!selectedSkill || !splineApp) return;
     splineApp.setVariable("heading", selectedSkill.label);
     splineApp.setVariable("desc", selectedSkill.shortDescription);
-  }, [selectedSkill]);
+  }, [selectedSkill, splineApp]);
 
   // handle keyboard heading and desc visibility
   useEffect(() => {
@@ -202,11 +202,14 @@ const AnimatedBackground = () => {
 
   // initialize gsap animations
   useEffect(() => {
-    handleSplineInteractions();
-    handleGsapAnimations();
-    setBongoAnimation(getBongoAnimation());
-    setKeycapAnimtations(getKeycapsAnimation());
-  }, [splineApp]);
+    const removeListeners = handleSplineInteractions();
+    const animationContext = gsap.context(() => handleGsapAnimations());
+    const bongo = getBongoAnimation();
+    const keycaps = getKeycapsAnimation();
+    setBongoAnimation(bongo);
+    setKeycapAnimtations(keycaps);
+    return () => { removeListeners?.(); bongo.stop(); keycaps.stop(); animationContext.revert(); };
+  }, [splineApp, isMobile]);
 
   useEffect(() => {
     let rotateKeyboard: gsap.core.Tween;
@@ -282,11 +285,10 @@ const AnimatedBackground = () => {
   }, [activeSection, splineApp]);
 
   const [keyboardRevealed, setKeyboardRevealed] = useState(false);
-  const router = useRouter();
+
   //reveal keycaps
   useEffect(() => {
-    const hash = activeSection === "hero" ? "#" : `#${activeSection}`;
-    router.push("/" + hash, { scroll: false });
+
     if (!splineApp || isLoading || keyboardRevealed) return;
     revealKeyCaps();
   }, [splineApp, isLoading, activeSection]);
@@ -298,7 +300,7 @@ const AnimatedBackground = () => {
     await sleep(400);
     kbd.visible = true;
     setKeyboardRevealed(true);
-    console.log(activeSection);
+
     gsap.fromTo(
       kbd?.scale,
       { x: 0.01, y: 0.01, z: 0.01 },
@@ -344,19 +346,23 @@ const AnimatedBackground = () => {
   };
   const handleSplineInteractions = () => {
     if (!splineApp) return;
-    splineApp.addEventListener("keyUp", (e) => {
+    const keyUp = (e: SplineEvent) => {
       if (!splineApp) return;
       splineApp.setVariable("heading", "");
       splineApp.setVariable("desc", "");
-    });
-    splineApp.addEventListener("keyDown", (e) => {
+    };
+    const keyDown = (e: SplineEvent) => {
       if (!splineApp) return;
       const skill = SKILLS[e.target.name as SkillNames];
-      if (skill) setSelectedSkill(skill);
+      if (!skill) return;
+      setSelectedSkill(skill);
       splineApp.setVariable("heading", skill.label);
       splineApp.setVariable("desc", skill.shortDescription);
-    });
+    };
+    splineApp.addEventListener("keyUp", keyUp);
+    splineApp.addEventListener("keyDown", keyDown);
     splineApp.addEventListener("mouseHover", handleMouseHover);
+    return () => { splineApp.removeEventListener("keyUp", keyUp); splineApp.removeEventListener("keyDown", keyDown); splineApp.removeEventListener("mouseHover", handleMouseHover); };
   };
   const handleGsapAnimations = () => {
     if (!splineApp) return;
@@ -495,6 +501,7 @@ const AnimatedBackground = () => {
 
     let interval: NodeJS.Timeout;
     const start = () => {
+      clearInterval(interval);
       let i = 0;
       framesParent.visible = true;
       interval = setInterval(() => {

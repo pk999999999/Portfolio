@@ -1,30 +1,30 @@
 "use client";
-
-import React from "react";
+import { useRef } from "react";
+import ProjectCaseStudy from "@/components/project-case-study";
+import dynamic from "next/dynamic";
+import { ThemeProvider } from "@/components/theme-provider";
+import Preloader from "@/components/preloader";
 import SmoothScroll from "@/components/smooth-scroll";
-import { cn } from "@/lib/utils";
-import AnimatedBackground from "@/components/animated-background";
-import SkillsSection from "@/components/sections/skills";
-import ProjectsSection from "@/components/sections/projects";
-import ContactSection from "@/components/sections/contact";
-import HeroSection from "@/components/sections/hero";
+import { motion } from "framer-motion";
+const AnimatedBackground = dynamic(() => import("@/components/animated-background"), { ssr: false });
 
-function MainPage() {
-  return (
-    <>
-      <SmoothScroll>
-        <main className={cn("bg-slate-100 dark:bg-transparent")}>
-          <div className="top-0 z-0 fixed w-full h-screen">
-            <AnimatedBackground />
-          </div>
-          <HeroSection />
-          <SkillsSection />
-          <ProjectsSection />
-          <ContactSection />
-        </main>
-      </SmoothScroll>
-    </>
-  );
-}
-
-export default MainPage;
+import { ArrowUpRight, Github, Linkedin, Trophy, ArrowDown, Download } from "lucide-react";
+const projects = [
+ {name:"Sakhi Sahayak", category:"01 / AI · SAFETY", symbol:"◎", text:"An intelligent companion for safer journeys.", detail:"Real-time location tracking, multilingual distress detection in English, Hindi and Marathi, and geospatial safe routing.", tags:["React","Node.js","MongoDB","LangGraph"]},
+ {name:"IntelliCredit", category:"02 / AGENTIC AI · FINANCE", symbol:"◈", text:"From research to explainable credit decisions.", detail:"Multi-agent research, scoring across seven risk categories, and automated report generation with retrieval-augmented intelligence.", tags:["Python","LangGraph","Groq","ChromaDB"]},
+ {name:"Tweetube", category:"03 / FULL-STACK · SOCIAL", symbol:"↗", text:"A connected space for sharing ideas.", detail:"A social platform with 19 REST endpoints, posts, comments, follows, secure authentication, and Cloudinary media uploads.", tags:["JavaScript","Express","MongoDB","Cloudinary"]},
+ {name:"Meditarian", category:"04 / E-COMMERCE", symbol:"▧", text:"A shopping experience built for the web.", detail:"A shopping website project focused on online retail.", tags:["E-commerce","Shopping website"]}
+];
+const wins=[['St. Vincent Pallotti College','Nagpur'],['G.H. Raisoni College','Nagpur'],['Open House Code','Hyderabad'],['GDG Event · IIIT Nagpur','Nagpur']];
+export default function Home(){return <ThemeProvider attribute="class" forcedTheme="dark"><Preloader><SmoothScroll><Portfolio /></SmoothScroll></Preloader></ThemeProvider>}
+function Portfolio(){const hero=useRef<HTMLElement>(null);return <>
+<div className="spline-stage"><AnimatedBackground /></div><header className="nav"><a className="brand" href="#home">PKS<span>®</span></a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Work</a><a href="#achievements">Wins</a><a href="#contact" className="nav-contact">Let’s talk <ArrowUpRight size={15}/></a></nav></header>
+<main><section ref={hero} id="home" className="hero" onPointerMove={e=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;hero.current?.style.setProperty('--mx',`${(e.clientX/window.innerWidth-.5)*18}px`);hero.current?.style.setProperty('--my',`${(e.clientY/window.innerHeight-.5)*12}px`)}}><motion.div className="hero-copy" initial={{opacity:0,filter:"blur(12px)",y:20}} animate={{opacity:1,filter:"blur(0px)",y:0}} transition={{delay:2.6,duration:1}}><p className="eyebrow"><span className="status"/> SOFTWARE DEVELOPER & AI BUILDER</p><h1>Pratik Kumar<br/><span>Suman.</span></h1><p className="intro">Computer Science student at IIIT Nagpur building full-stack applications and AI systems.<br/><span className="intro-credential">Four-time first-place hackathon winner.</span></p><div className="actions"><a className="primary" href="#projects">Explore my work <ArrowUpRight size={19}/></a><a className="secondary" href="/Pratik_Kumar_Suman_Resume.pdf" target="_blank" rel="noreferrer"><Download size={17}/> Résumé</a></div><div className="hero-social"><a href="https://github.com/pk999999999" aria-label="GitHub"><Github size={20}/></a><a href="https://www.linkedin.com/in/pratik-kumar-suman-99209b334" aria-label="LinkedIn"><Linkedin size={20}/></a><span>BASED IN INDIA</span></div></motion.div><div className="hero-bottom"><span>IDEAS. CODE. IMPACT.</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={15}/></a><span>PORTFOLIO / 2026</span></div></section>
+<div className="stats"><div><strong>4×</strong><span>First-place hackathon wins</span></div><div><strong>250+</strong><span>DSA problems solved</span></div><div><strong>303</strong><span>KVPY All India Rank</span></div><div><strong>2028</strong><span>B.Tech graduating class</span></div></div>
+<section id="about" className="section about"><div><p className="eyebrow">01 / A LITTLE ABOUT ME</p><h2>Curiosity drives me.<br/><em>Building defines me.</em></h2></div><div><p>I’m Pratik, a Computer Science and Engineering student at IIIT Nagpur, exploring the intersection of software engineering and artificial intelligence.</p><p>I build full-stack applications and AI systems, with projects spanning emergency response, explainable credit analysis, social platforms, and e-commerce. My experience includes backend engineering internships at IIIT Nagpur and Punt Partners. I’ve also studied System Design and won first place at four hackathon events.</p><div className="education">IIIT NAGPUR <span>B.Tech · Computer Science & Engineering · 2024–2028</span></div></div></section>
+<section id="skills" className="keyboard-section"><div className="keyboard-heading"><p className="eyebrow">THE INTERACTIVE TOOLKIT</p><h2>Skills at your fingertips.</h2><p>Hover over the keys or press a key to explore.</p></div></section>
+<section id="projects" className="section"><div className="section-heading"><div><p className="eyebrow">02 / SELECTED WORK</p><h2>Built with purpose.</h2></div><a className="text-link" href="https://github.com/pk999999999">Explore GitHub <ArrowUpRight size={18}/></a></div><div className="project-grid">{projects.map((p,i)=><article className="project" key={p.name}><div className={`project-visual visual-${i}`}><span>{p.symbol}</span><small>{p.category}</small></div><div className="project-body"><h3>{p.name}</h3><h4>{p.text}</h4><p>{p.detail}</p><div className="tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><ProjectCaseStudy name={p.name} /></div></article>)}</div></section>
+<section id="achievements" className="section"><div className="section-heading"><div><p className="eyebrow">03 / THE WINNER’S CIRCLE</p><h2>Four challenges.<br/><em>Four first places.</em></h2></div><Trophy className="big-trophy" size={65}/></div><div className="wins">{wins.map(([name,city],i)=><div className="win" key={name}><span className="win-num">0{i+1}</span><div><h3>{name}</h3><p>{city}</p></div><span className="prize"><Trophy size={16}/> 1st Prize</span></div>)}</div></section>
+<section id="experience" className="section"><p className="eyebrow">04 / LEARNING BY DOING</p><h2>Experience that counts.</h2><div className="experience"><article><span>JUL – AUG 2026 · REMOTE</span><h3>Software Developer Intern</h3><h4>Punt Partners</h4><p>Built backend services with Node.js, Express, and MongoDB. Integrated third-party APIs and explored AI content workflows, browser automation, and web scraping.</p></article><article><span>OCT – DEC 2025 · NAGPUR</span><h3>Backend Engineering Intern</h3><h4>IIIT Nagpur</h4><p>Designed relational schemas for the institute Knowledge Portal with Flask-SQLAlchemy and developed REST APIs for efficient data retrieval.</p></article></div></section>
+<section id="toolkit" className="section"><p className="eyebrow">05 / MY TOOLKIT</p><h2>The tools behind the ideas.</h2><div className="skill-grid">{[['Languages','Java · Python · Go · C · C++ · JavaScript · SQL'],['AI & machine learning','LangGraph · LangChain · RAG · FAISS · PyTorch · Scikit-Learn'],['Web & backend','React · Node.js · Express · Flask · MongoDB · WebSockets'],['Developer tools','Git · Linux · Selenium · Playwright · Streamlit'],['Software engineering','System Design']].map(([title,skills])=><article key={title}><h3>{title}</h3><p>{skills}</p></article>)}</div></section>
+<section id="contact" className="section contact"><p className="eyebrow">HAVE AN IDEA IN MIND?</p><h2>Let’s build<br/><em>something meaningful.</em></h2><a className="email" href="mailto:pratikkrsuman12@gmail.com">pratikkrsuman12@gmail.com <ArrowUpRight/></a><div className="contact-links"><a href="tel:+919153732007">+91 9153732007</a><a href="https://github.com/pk999999999">GitHub ↗</a><a href="https://www.linkedin.com/in/pratik-kumar-suman-99209b334">LinkedIn ↗</a><a href="https://leetcode.com/u/pks20_s/">LeetCode ↗</a></div></section></main><footer><span>© {new Date().getFullYear()} Pratik Kumar Suman</span><a href="#home">BACK TO TOP ↑</a></footer></>}

@@ -22,6 +22,8 @@
 
 # debug
 npm-debug.log*
+preview.stdout.log
+preview.stderr.log
 yarn-debug.log*
 yarn-error.log*
 

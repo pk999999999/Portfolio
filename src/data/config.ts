@@ -1,5 +1,5 @@
 const config = {
-  title: "Abhijit Zende | AI Enthusiast",
+  title: "Pratik Kumar Suman | AI Enthusiast",
   description: {
     long: "Explore the portfolio of Abhijit, a Computer Science Engineer with 1.5 year experience in Devlopment, DevOps & Database management with hands-on experience in deploying & automating workflows, & collaborating with foreign clients. Strong analytical skills, effective communication, and a team-oriented approach to driving process improvements and delivering results.",
     short:
@@ -7,10 +7,10 @@ const config = {
   },
   keywords: [
     "Abhijit",
-    "Abhijit Zende",
+    "Pratik Kumar Suman",
     "abhijitzende",
     "abhijitzende.com",
-    "Abhijit Zende portfolio",
+    "Pratik Kumar Suman portfolio",
     "portfolio",
     "DevOps",
     "Devlopment",
@@ -30,8 +30,8 @@ const config = {
     "AIOps",
     "Azure",
   ],
-  author: "Abhijit Zende",
-  email: "abhijitzende75@gmail.com",
+  author: "Pratik Kumar Suman",
+  email: "pratikkrsuman12@gmail.com",
   site: "https://abhijitzende.com",
 
   get ogImg() {
@@ -39,10 +39,10 @@ const config = {
   },
   social: {
     twitter: "https://x.com/_Abhi_Speaks/",
-    linkedin: "https://www.linkedin.com/in/zende-abhijit/",
+    linkedin: "https://www.linkedin.com/in/pratik-kumar-suman-99209b334",
     instagram: "https://www.instagram.com/_.celestial_abhi._/",
     facebook: "https://www.facebook.com/profile.php?id=100010029821759",
-    github: "https://github.com/Abhiz2411/",
+    github: "https://github.com/pk999999999",
   },
 };
 export { config };
