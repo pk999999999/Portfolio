@@ -31,3 +31,10 @@
 .case-study-content .case-study-measurement{margin-top:13px;padding:12px;border-left:2px solid #8a729f;background:#ffffff04;font-size:11px;color:#aaa2b4}
 .project:has(.case-study[open]):hover{transform:none}
 @media(max-width:750px){.hero-copy .intro{font-size:15px;max-width:360px}.intro-credential{font-size:12px}}
+
+/* The live link covers the card; case-study controls remain independently usable. */
+.project{position:relative}
+.project-live-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#d1baf2;font-size:13px;font-weight:600}
+.project-live-link::after{content:"";position:absolute;inset:0;z-index:1}
+.project-live-link:focus-visible::after{outline:2px solid #b7a0ff;outline-offset:-4px;border-radius:12px}
+.project:has(.project-live-link) .case-study{position:relative;z-index:2}
