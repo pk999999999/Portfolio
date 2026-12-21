@@ -6,7 +6,7 @@ export type CaseStudy = {
   measurement?: string;
 };
 
-// Résumé-sourced descriptions; Meditarian's scope comes from the user's description.
+// Résumé-sourced descriptions; Meridian Market's scope comes from the user's description.
 // Keep benchmark conditions alongside results to distinguish local tests from live usage.
 export const caseStudies: Record<string, CaseStudy> = {
   "Sakhi Sahayak": {
@@ -41,8 +41,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     result: "Measured 93.6% lower median feed-query latency with the compound index: 2.7 ms versus 42.3 ms for a collection scan.",
     measurement: "Local benchmark reported in my résumé: 100 paired measurements on 50,000 synthetic posts. This measures the database query, not full-page load time or production traffic.",
   },
-  Meditarian: {
+  "Meridian Market": {
     goal: "Build a shopping website for online retail.",
-    contributions: ["Developed Meditarian as a shopping website project."],
+    contributions: ["Developed Meridian Market as a shopping website project."],
   },
 };
