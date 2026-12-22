@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. For production, use `npm run build` and `npm start`.
+Open http://localhost:3000 https://pratik-kumar-suman-portfolio.vercel.app/. For production, use `npm run build` and `npm start`.
 
 Content lives in `src/app/page.tsx`; styling lives in `src/app/globals.css`. The résumé and background are stored in `public/`. Contact links open the visitor’s email or phone application. Project repository links are not guessed; the page links to the supplied GitHub profile.
 
