@@ -15,12 +15,12 @@ const projects = [
  {name:"Tweetube", category:"03 / FULL-STACK · SOCIAL", symbol:"↗", text:"A connected space for sharing ideas.", detail:"A social platform with 19 REST endpoints, posts, comments, follows, secure authentication, and Cloudinary media uploads.", tags:["JavaScript","Express","MongoDB","Cloudinary"]},
  {name:"Meridian Market", liveUrl:"https://commerce-risk-and-operationsintelli.vercel.app", category:"04 / E-COMMERCE", symbol:"▧", text:"A shopping experience built for the web.", detail:"A shopping website project focused on online retail.", tags:["E-commerce","Shopping website"]},
  {
-  name: "Vidya AI",
+  name: "SignalCut",
   liveUrl: "https://vidyaai-blond.vercel.app/",
   category: "05 / VIDEO TRIAGE",
   symbol: "▷",
   text: "Find the parts of a long video worth watching.",
-  detail: "Built as SignalCut, it uses transcripts to recommend what to watch, skim, or skip, with timestamped evidence and a watch plan that fits your time.",
+  detail: "Uses transcripts to recommend what to watch, skim, or skip, with timestamped evidence and a watch plan that fits your time.",
   tags: ["Python", "FastAPI", "Neon Postgres"],
  },
 ];
