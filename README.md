@@ -15,4 +15,4 @@ Content lives in `src/app/page.tsx`; styling lives in `src/app/globals.css`. The
 
 The original cloned components remain available in `src/components`. The personalized homepage restores the original local Spline keyboard scene, scroll-driven GSAP transitions, interactive keys, Bongo Cat and animated keycaps, with the original preloader and smooth scrolling. The generated artwork remains available in public/assets.
 
-Source template: https://github.com/Abhiz2411/3D-interactive-portfolio
+
